@@ -153,3 +153,45 @@ console.log(f);
 // }
 
 // Grid();
+
+//Task 9
+function countVowels(str){
+    const vowel="aeiou";
+    let count=0;
+    for(const c of str.toLowerCase()){
+        if(vowel.includes(c)){
+            count++;
+        }
+    }
+    return count;
+}
+console.log(countVowels("Hello from Javascript"));
+console.log(countVowels("ALKJEPOIUT"));
+
+
+//Task 10
+function checkPassword(pw){
+    if(pw.length<8){
+        return "weak";
+    }
+    let hasDigit=false;
+    let isUpper=false;
+    for(const char of pw){
+        if(char>="0" && char<="9"){
+            hasDigit=true;
+        }
+        if(char >="A" && char<="Z"){
+            isUpper=true;
+        }
+    }
+    if(hasDigit && isUpper){
+        return "strong";
+    }
+    return "medium";
+
+}
+
+console.log(checkPassword("abc123")); 
+console.log(checkPassword("abcdefgh"));  
+console.log(checkPassword("Abcdefgh"));   
+console.log(checkPassword("Abcdefg1"));   
